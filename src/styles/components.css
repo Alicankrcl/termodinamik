@@ -1,0 +1,689 @@
+/* Sayfa başlığı ve bölüm işaretçisi */
+.page-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--purple-light);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius);
+  margin-bottom: 0.55rem;
+}
+
+.page-lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0.35rem 0 0;
+}
+
+/* İnteraktif 3D + kontrol paneli */
+.lab-block {
+  margin: 1.75rem 0 2.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+}
+
+@media (max-width: 960px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stage-wrap {
+  position: relative;
+  min-height: 330px;
+  height: 360px;
+  background-color: #0e0a19;
+  border-right: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .stage-wrap {
+    height: 290px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.stage-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-hint {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: rgba(18, 13, 31, 0.78);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.stage-legend {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.65rem;
+  display: flex;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: rgba(18, 13, 31, 0.78);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+
+.figure-caption {
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: rgba(18, 13, 31, 0.55);
+}
+
+.figure-caption strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  margin-right: 0.35rem;
+}
+
+.controls-panel {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: var(--font-sans);
+}
+
+.panel-heading {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Kaydırıcılar */
+.slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+}
+
+.slider-label {
+  color: var(--text);
+}
+
+.slider-note {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.slider-value {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--purple-light);
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+
+/* Anahtar / mod seçici */
+.toggle-row {
+  display: flex;
+  gap: 0.4rem;
+  background: var(--bg);
+  padding: 0.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.toggle-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toggle-btn.is-active {
+  background: var(--purple);
+  color: #120d1f;
+  font-weight: 600;
+}
+
+/* Canlı okuma (readout) ızgarası */
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.readout-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+}
+
+.readout-card.is-hot {
+  border-color: rgba(240, 180, 90, 0.45);
+}
+
+.readout-card.is-cold {
+  border-color: rgba(95, 212, 196, 0.45);
+}
+
+.readout-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.readout-val {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 0.15rem;
+}
+
+.readout-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+.alert-inline {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--hot);
+  background: rgba(240, 180, 90, 0.08);
+  color: var(--hot);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+}
+
+/* Formül nereden geliyor? adım adım türetme */
+.derivation-box {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 1.25rem;
+}
+
+.derivation-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+}
+
+.derivation-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+}
+
+.derivation-controls {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--purple);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--purple);
+  color: #120d1f;
+  border-color: var(--purple);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--purple-light);
+  border-color: var(--purple-light);
+}
+
+.deriv-step {
+  padding: 0.85rem 0.95rem;
+  border-left: 2px solid var(--line-strong);
+  margin-bottom: 0.65rem;
+  background: rgba(18, 13, 31, 0.45);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.deriv-step.is-current {
+  border-left-color: var(--purple);
+}
+
+.deriv-step[hidden] {
+  display: none;
+}
+
+.deriv-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--purple-light);
+  margin-bottom: 0.25rem;
+}
+
+.deriv-reason {
+  font-size: 0.93rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.term-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-sans);
+}
+
+.term-pill {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  cursor: help;
+}
+
+.term-pill.is-cancelled {
+  text-decoration: line-through;
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.term-pill.is-kept {
+  border-color: var(--cold);
+  color: var(--cold);
+}
+
+/* Statik kitap örneği / açılır kutu */
+.book-example {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.book-example-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--hot);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+/* Tablolar */
+.data-table-wrap {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table th {
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr.is-clickable:hover td {
+  background: var(--surface);
+}
+
+/* Çoktan seçmeli test (Quiz) */
+.quiz-section,
+.problems-section {
+  margin-top: 2.5rem;
+}
+
+.quiz-card,
+.problem-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-q {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+}
+
+.quiz-opt {
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--purple);
+}
+
+.quiz-opt.is-correct {
+  border-color: var(--cold);
+  background: rgba(95, 212, 196, 0.12);
+}
+
+.quiz-opt.is-wrong {
+  border-color: var(--danger);
+  background: rgba(229, 115, 115, 0.12);
+}
+
+.quiz-feedback {
+  margin-top: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Sayısal kitap problemleri */
+.problem-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0.85rem 0;
+  font-family: var(--font-sans);
+}
+
+.problem-part-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.problem-part-label {
+  min-width: 170px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.problem-input {
+  width: 130px;
+  padding: 0.4rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.problem-unit {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.problem-status {
+  font-size: 0.83rem;
+  font-family: var(--font-sans);
+}
+
+.problem-status.is-ok {
+  color: var(--cold);
+}
+
+.problem-status.is-bad {
+  color: var(--hot);
+}
+
+.problem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.problem-solution {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 0.95rem;
+}
+
+/* Ana sayfa harita SVG */
+.device-map-wrap {
+  margin: 1.5rem 0 2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+}
+
+.device-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-node {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.map-node rect.node-box {
+  fill: #120d1f;
+  stroke: #433770;
+  stroke-width: 1.4;
+}
+
+.map-node:hover rect.node-box,
+.map-node:focus-visible rect.node-box {
+  stroke: #8b6cf0;
+  fill: #1e1636;
+}
+
+.map-node text.node-title {
+  fill: #e9e4f5;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.map-node text.node-eq {
+  fill: #9b93b8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+.map-node text.node-num {
+  fill: #b9a6ff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+}
+
+.home-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+}
+
+.home-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.home-list a:hover {
+  border-color: var(--purple);
+}
+
+/* Konu anlatımı ve açılır tablo verileri */
+.lesson-block {
+  margin-top: 1.75rem;
+}
+
+.lesson-block ul {
+  margin: 0.4rem 0 1rem 1.25rem;
+  padding: 0;
+}
+
+.lesson-block li {
+  margin-bottom: 0.45rem;
+}
+
+.equation-card {
+  margin: 1rem 0;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface);
+  border-left: 3px solid var(--purple);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.equation-card-title {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--purple-light);
+  margin-bottom: 0.25rem;
+}
+
+.table-hint {
+  margin: 0.65rem 0 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.table-hint summary {
+  cursor: pointer;
+  color: var(--purple-light);
+  font-weight: 500;
+}
+
+.table-hint-body {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.55;
+}
+
