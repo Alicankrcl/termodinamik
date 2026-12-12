@@ -16,6 +16,49 @@ export const pageTurbine = {
       sectionNum: 'Bölüm 4.3.2a',
       title: 'Türbinler',
       lead: 'Akışkanın entalpi düşüşünü mil işine dönüştüren güç üretim makinesi.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.2, 0.35, 0.6],
+            [-1.05, 0.38, 0.28],
+            [0.25, 0.56, 0.36],
+            [2.75, 0.78, 1.15],
+            [0.2, 1.4, 5.4],
+          ],
+          lookPoints: [
+            [-1.3, 0.1, 0],
+            [-0.2, 0.12, 0],
+            [0.95, 0.15, 0],
+            [0.3, 0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0.2, 1.4, 5.4],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Yüksek P Giriş',
+            kicker: '1 · Dar Giriş Kademesi',
+            title: 'Yüksek basınçlı ve yoğun gaz içeri girer',
+            bodyHtml: `İlk kademede basınç ve sıcaklık maksimumdadır (${tex('P_1, T_1, h_1')}); özgül hacim küçük olduğu için ilk çarklar kısadır.`,
+            eqHtml: texBlock('q - w = \\Delta h + \\cancel{\\Delta ke} + \\cancel{\\Delta pe}'),
+          },
+          {
+            short: 'Kanatçıklar',
+            kicker: '2 · Genişleyen Rotor Kademeleri',
+            title: 'Basınç düşerken kanatçıklar büyür ve mil döner',
+            bodyHtml: `Akışkan kanatçıkları itip genleştikçe özgül hacmi büyür; her kademede daha uzun kanatlar mil üzerinde pozitif iş üretir (${tex('q \\cong 0, w > 0')}).`,
+            eqHtml: texBlock('w = h_1 - h_2 \\quad (\\text{kJ/kg})'),
+          },
+          {
+            short: 'Çıkış Gücü',
+            kicker: '3 · Geniş Çıkış Difüzyonu',
+            title: 'Toplam üretilen mil gücü',
+            bodyHtml: `Entalpideki düşüş kütle debisi ile çarpılarak santral jeneratörüne aktarılan toplam mekanik güç elde edilir:`,
+            eqHtml: texBlock('\\dot{W} = \\dot{m}(h_1 - h_2) = \\dot{m}\\,c_p(T_1 - T_2) \\quad (\\text{kW})'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>İşaret kuralı:</strong> Akışkan tarafından yapılan iş pozitif olduğundan türbinde ${tex('\\dot{W} > 0')}'dır.

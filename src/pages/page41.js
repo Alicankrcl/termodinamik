@@ -15,6 +15,49 @@ export const page41 = {
       sectionNum: 'Bölüm 4.1',
       title: 'Kontrol Hacimlerinin Termodinamik Çözümlemesi',
       lead: 'Sınırlarından kütle geçişi olan açık sistemlerde neden iç enerji (u) yerine entalpi (h = u + Pv) kullanılır ve genel enerji dengesi nasıl kurulur?',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.3, 0.35, 1.05],
+            [-1.7, 0.32, 0.55],
+            [-0.1, 0.28, 0.55],
+            [2.4, 0.45, 1.25],
+            [0.2, 1.5, 5.2],
+          ],
+          lookPoints: [
+            [-1.6, 0, 0],
+            [-0.8, 0, 0],
+            [0.6, 0, 0],
+            [0.4, 0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0.2, 1.5, 5.2],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Akış İşi',
+            kicker: '1 · Sınırdan Giriş ve Sanal Piston',
+            title: 'Akışkanı içeri iten iş: Pv',
+            bodyHtml: `Bir akışkan paketinin kontrol yüzeyini geçebilmesi için arkadan gelen akışın ${tex('F = P A')} kuvvetiyle onu ${tex('L')} boyunca itmesi gerekir.`,
+            eqHtml: texBlock('W_{\\text{akış}} = F L = P A L = P V \\implies w_{\\text{akış}} = P v'),
+          },
+          {
+            short: 'Metalpi',
+            kicker: '2 · Kontrol Hacminin İçi',
+            title: 'İç enerji + akış işi = Entalpi',
+            bodyHtml: `Durgun akışkanın enerjisi ${tex('u + ke + pe')} iken, akan akışkanda ${tex('Pv')} de taşınır. Bu iki büyüklük tek bir özellikte toplanır:`,
+            eqHtml: texBlock('\\theta = (u + Pv) + \\frac{V^2}{2} + gz = h + \\frac{V^2}{2} + gz'),
+          },
+          {
+            short: 'Genel Denge',
+            kicker: '3 · Çıkış ve Genel Korunum',
+            title: 'Kütle geçişli birinci yasa',
+            bodyHtml: `Akış işi entalpinin içinde sayıldığı için ${tex('W')} terimi artık yalnızca mil, elektrik ve sınır işini kapsar:`,
+            eqHtml: texBlock('\\Sigma m_g - \\Sigma m_ç = \\Delta m_{\\text{KH}}, \\qquad Q - W + \\Sigma E_g - \\Sigma E_ç = \\Delta E_{\\text{KH}}'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Not:</strong> Kontrol yüzeyi fiziksel bir boru duvarı (gerçek sınır) olabileceği gibi, giriş-çıkış kesitlerindeki hayali bir düzlem (sanal sınır) de olabilir (Şekil 4-2).

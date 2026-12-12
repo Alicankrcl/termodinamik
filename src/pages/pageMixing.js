@@ -16,6 +16,49 @@ export const pageMixing = {
       sectionNum: 'Bölüm 4.3.4a',
       title: 'Karışma Odaları',
       lead: 'İki veya daha fazla akışkanın doğrudan temas ederek tek bir akışa dönüştüğü T-bağlantıları ve besleme suyu ısıtıcıları.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.15, 0.25, 0.9],
+            [-0.85, 0.05, 0.8],
+            [0.45, 0.18, 0.72],
+            [2.65, 0.35, 1.15],
+            [-0.1, 0.85, 5.5],
+          ],
+          lookPoints: [
+            [-1.3, 0, 0],
+            [-0.35, -0.2, 0],
+            [0.6, 0, 0],
+            [0.3, -0.1, 0],
+            [0, -0.35, 0],
+          ],
+          heroPos: [-0.1, 0.85, 5.5],
+          heroTarget: [0, -0.35, 0],
+        },
+        beats: [
+          {
+            short: 'İki Giriş',
+            kicker: '1 · Sıcak Akış ve Soğuk Sparger',
+            title: 'İki ayrı akış tamburda buluşur',
+            bodyHtml: `Soldan sıcak su (${tex('\\dot{m}_1, h_1')}), alttaki delikli sparger başlığından ise soğuk su (${tex('\\dot{m}_2, h_2')}) tambura püskürtülür.`,
+            eqHtml: texBlock('\\dot{m}_1 + \\dot{m}_2 = \\dot{m}_3'),
+          },
+          {
+            short: 'Karışma Bölgesi',
+            kicker: '2 · Sarmal Statik Karıştırıcı',
+            title: 'Isı alışverişi kontrol hacminin içinde kalır',
+            bodyHtml: `Sarmal kanatçıklar iki akışkanı homojen karıştırır. Gövde yalıtımlı (${tex('\\dot{Q} \\cong 0')}) ve iş sıfır (${tex('\\dot{W} = 0')}) olduğundan giren enerji çıkana eşittir:`,
+            eqHtml: texBlock('\\dot{m}_1 h_1 + \\dot{m}_2 h_2 = \\dot{m}_3 h_3'),
+          },
+          {
+            short: 'Denge Çıkışı',
+            kicker: '3 · Homojen Karışım Çıkışı',
+            title: 'Çıkış sıcaklığı ağırlıklı ortalamadır',
+            bodyHtml: `Sabit özgül ısılı sıvılarda çıkış sıcaklığı mutlaka soğuk ve sıcak giriş sıcaklıklarının arasında bir denge değerine oturur:`,
+            eqHtml: texBlock('T_3 = \\frac{\\dot{m}_1 T_1 + \\dot{m}_2 T_2}{\\dot{m}_1 + \\dot{m}_2}'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Not:</strong> Karışma odasının ayrı bir kazan gibi görünmesi şart değildir; duştaki basit bir T veya Y boru bağlantısı da karışma odasıdır (Şekil 4-35).

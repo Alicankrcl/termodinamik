@@ -16,6 +16,49 @@ export const page44 = {
       sectionNum: 'Bölüm 4.4',
       title: 'Zamanla Değişen Açık Sistemler (Doldurma / Boşaltma)',
       lead: 'Kontrol hacmi içindeki kütle ve enerjinin zamana bağlı değiştiği işlemler. Neden boş bir tank dolarken hat sıcaklığından daha sıcak hale gelir?',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.25, 0.58, 0.95],
+            [-1.25, 0.58, 0.55],
+            [0.25, 0.25, 0.78],
+            [2.3, 0.5, 1.55],
+            [0, 1.2, 5.5],
+          ],
+          lookPoints: [
+            [-1.35, 0.45, 0],
+            [-0.4, 0.4, 0],
+            [0.65, -0.05, 0],
+            [0.4, 0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0, 1.2, 5.5],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Besleme Hattı',
+            kicker: '1 · Vana Açılır ve Kütle Birikir',
+            title: 'Giren kütle tanktaki kütleyi artırır',
+            bodyHtml: `Sürekli akıştan farklı olarak burada çıkış yoktur (${tex('m_ç = 0')}). Başlangıçta boş tanka (${tex('m_1 = 0')}) giren toplam kütle, son kütleye eşit olur.`,
+            eqHtml: texBlock('\\Sigma m_g - \\Sigma m_ç = (m_2 - m_1)_{\\text{KH}} \\implies m_g = m_2'),
+          },
+          {
+            short: 'Tank İçi',
+            kicker: '2 · Akış İşinin İç Enerjiye Dönüşümü',
+            title: 'Borudaki entalpi tankta iç enerjiye dönüşür',
+            bodyHtml: `Yalıtılmış (${tex('Q=0')}) sabit hacimli kapta (${tex('W=0')}) gelen gazın taşıdığı entalpi (${tex('h_g = u_g + P_g v_g')}) doğrudan tanktaki iç enerjiye eklenir:`,
+            eqHtml: texBlock('0 - 0 = -m_g h_g + m_2 u_2 \\implies u_2 = h_g'),
+          },
+          {
+            short: 'Sıcaklık Sıçraması',
+            kicker: '3 · Denge Basıncı ve Son Sıcaklık',
+            title: 'İdeal gazda sıcaklık k katına sıçrar',
+            bodyHtml: `${tex('u_2 = c_v T_2')} ve ${tex('h_g = c_p T_g')} yerine konduğunda tank içi son sıcaklığın hat sıcaklığının ${tex('k = 1.4')} katına ulaştığı görülür:`,
+            eqHtml: texBlock('c_v T_2 = c_p T_g \\implies T_2 = k\\,T_g \\quad (m_2 = \\frac{P_2 V}{R T_2})'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Not:</strong> Düzgün akışlı dengeli açık sistem modelinde kontrol hacmi içindeki özellikler her noktada aynı kabul edilir, ancak zamanla değişebilir; giriş/çıkış şartları ise akış süresince sabittir.

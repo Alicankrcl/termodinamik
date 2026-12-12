@@ -91,3 +91,16 @@ onProgressChange(() => {
   renderToc(currentHash);
   updateProgressUi();
 });
+
+// Scroll-driven animations desteklemeyen tarayıcılar için ilerleme çubuğu yedeği
+if (typeof CSS === 'undefined' || !CSS.supports('animation-timeline', 'scroll()')) {
+  const progressBar = document.getElementById('scroll-progress');
+  const syncScrollProgress = () => {
+    if (!progressBar) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener('scroll', syncScrollProgress, { passive: true });
+  syncScrollProgress();
+}

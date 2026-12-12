@@ -16,6 +16,49 @@ export const pagePipeDuct = {
       sectionNum: 'Bölüm 4.3.5',
       title: 'Boru ve Kanallarda Akış',
       lead: 'Elektrikli ısıtıcı, fan, pompa, çevre ısı kaybı ve yükseklik değişiminin bir arada görülebildiği mühendislik akışları.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.45, 0.16, 0.52],
+            [-1.15, 0.12, 0.30],
+            [0.25, 0.12, 0.30],
+            [2.9, 0.32, 0.98],
+            [0, 1.35, 5.4],
+          ],
+          lookPoints: [
+            [-1.2, 0, 0],
+            [0, 0, 0],
+            [1.4, 0, 0],
+            [0.2, 0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0, 1.35, 5.4],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Kanal Girişi',
+            kicker: '1 · Sabit Kesitli Kanal Akışı',
+            title: 'Hızlar düşük, kesit sabit',
+            bodyHtml: `Sabit kesitli havalandırma kanallarında hız değişimi küçüktür (${tex('\\Delta ke \\cong 0')}); buna karşın kablolarla giren elektrik işi ve duvar kayıpları hesaba katılır.`,
+            eqHtml: texBlock('\\dot{m} = \\frac{\\dot{V}_1}{v_1}, \\qquad v_1 = \\frac{R T_1}{P_1}'),
+          },
+          {
+            short: 'Isıtıcı Sargısı',
+            kicker: '2 · Kontrol Yüzeyini Kesen Kablolar',
+            title: 'Elektrik işi negatif girer, ısıtma yapar',
+            bodyHtml: `Sınırı kesen elektrik telleri kontrol hacmine iş verdiği için ${tex('\\dot{W}_e < 0')} yazılır; denklemdeki eksi işaretiyle havayı ısıtan pozitif katkıya dönüşür:`,
+            eqHtml: texBlock('(-\\dot{Q}_{\\text{kayıp}}) - (-\\dot{W}_e) = \\dot{m}\\,c_p(T_2 - T_1)'),
+          },
+          {
+            short: 'Pompalı Yükselme',
+            kicker: '3 · Isınan Çıkış ve Kot Farkı',
+            title: 'Boruda yükseklik değişimi varsa Δpe eklenir',
+            bodyHtml: `Yüksek bir binaya veya depoya su pompalanırken kot farkı (${tex('g\\Delta z')}) diğer tüm terimlere baskın gelir:`,
+            eqHtml: texBlock('\\dot{Q} - \\dot{W} = \\dot{m}\\left[c\\Delta T + v\\Delta P + \\frac{\\Delta V^2}{2000} + \\frac{g\\Delta z}{1000}\\right]'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Not:</strong> Boru çok uzunsa yalıtılmamış yüzeyden çevreye olan ısı geçişi (${tex('\\dot{Q} \\neq 0')}) büyük değerlere ulaşabilir (Şekil 4-42).

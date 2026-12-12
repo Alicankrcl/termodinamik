@@ -25,6 +25,49 @@ export const page42 = {
       sectionNum: 'Bölüm 4.2',
       title: 'Sürekli Akışlı Açık Sistem Modeli',
       lead: 'Kontrol hacmi içindeki ve sınırlarındaki tüm özellikler zamanla sabitse, genel denklem türev veya integral gerektirmeyen cebirsel bir dengeye dönüşür.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.3, 0.5, 1.1],
+            [-1.2, 0.35, 0.65],
+            [0.5, 0.3, 0.7],
+            [2.6, 0.45, 1.2],
+            [0.2, 1.5, 5.4],
+          ],
+          lookPoints: [
+            [-1.3, 0, 0],
+            [0, 0.05, 0],
+            [0.6, 0, 0],
+            [0.3, 0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0.2, 1.5, 5.4],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Giriş Debileri',
+            kicker: '1 · Sınır Koşulları',
+            title: 'Giren kütle çıkan kütleye eşittir',
+            bodyHtml: `Sürekli akışta kontrol hacminin kütlesi zamanla değişmez (${tex('dm_{KH}/dt = 0')}). Gazlarda yoğunluk değişse bile kütle debisi korunur.`,
+            eqHtml: texBlock('\\sum \\dot{m}_g = \\sum \\dot{m}_ç \\quad (\\text{kg/s})'),
+          },
+          {
+            short: 'Mil ve Isı',
+            kicker: '2 · Kontrol Hacmi İçi',
+            title: 'E_KH sabitse giren enerji çıkana eşittir',
+            bodyHtml: `Sınırlar hareketsizdir (sınır işi sıfır). Tüm giriş ve çıkış akışlarının taşıdığı enerjiler çevreyle olan ${tex('\\dot{Q}, \\dot{W}')} ile dengelenir:`,
+            eqHtml: texBlock('\\dot{Q} - \\dot{W} = \\sum \\dot{m}_ç\\theta_ç - \\sum \\dot{m}_g\\theta_g'),
+          },
+          {
+            short: 'Tek Akış',
+            kicker: '3 · Tek Giriş – Tek Çıkış',
+            title: 'Birim kütle enerji denklemi (4-22)',
+            bodyHtml: `Tek akışlı cihazlarda kütle debisine bölünerek tüm cihaz denklemlerinin çıkış noktası olan cebirsel form elde edilir:`,
+            eqHtml: texBlock('q - w = (h_2 - h_1) + \\frac{V_2^2 - V_1^2}{2000} + \\frac{g(z_2 - z_1)}{1000}'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Not:</strong> Kütle debisi (${tex('\\dot{m}')}) korunur; ancak sıkıştırılabilir gazlarda yoğunluk değiştiği için hacimsel debi (${tex('\\dot{V} = VA')}) korunmaz (Şekil 4-19).

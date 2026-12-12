@@ -16,6 +16,49 @@ export const pageNozzle = {
       sectionNum: 'Bölüm 4.3.1',
       title: 'Lüleler ve Yayıcılar',
       lead: 'Lüle akışkanın basıncını düşürerek hızını artırır; yayıcı ise akışkanı yavaşlatıp kinetik enerjiyi basınca ve entalpiye dönüştürür.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.2, 0.15, 0.65],
+            [-1.1, 0.12, 0.25],
+            [0.5, 0.08, 0.15],
+            [2.7, 0.25, 0.9],
+            [0, 1.15, 4.9],
+          ],
+          lookPoints: [
+            [-1.2, 0, 0],
+            [0, 0, 0],
+            [1.6, 0, 0],
+            [0.3, 0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0, 1.15, 4.9],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Giriş',
+            kicker: '1 · Geniş Giriş Kesiti',
+            title: 'Yüksek entalpi, düşük hız',
+            bodyHtml: `Sesaltı bir lülenin girişinde akışkan henüz yavaş ama yüksek basınçlı ve sıcaktır (${tex('h_1, V_1')}).`,
+            eqHtml: texBlock('\\dot{m} = \\frac{V_1 A_1}{v_1}'),
+          },
+          {
+            short: 'Boğaz İçi',
+            kicker: '2 · Daralan Kesit Boyunca',
+            title: 'Entalpi kinetik enerjiye dönüşür',
+            bodyHtml: `İçeride iş yapan parça yoktur (${tex('w = 0')}) ve geçiş süresi çok kısa olduğu için akış adyabatik kabul edilir (${tex('q \\cong 0')}).`,
+            eqHtml: texBlock('0 = (h_2 - h_1) + \\frac{V_2^2 - V_1^2}{2000}'),
+          },
+          {
+            short: 'Çıkış',
+            kicker: '3 · Dar Çıkış Jeti',
+            title: 'Hız artar, sıcaklık ve basınç düşer',
+            bodyHtml: `İdeal gazda ${tex('\\Delta h = c_p(T_2 - T_1)')} yerine konduğunda çıkış hızı doğrudan sıcaklık düşüşüne bağlanır; yayıcıda bunun tam tersi olur.`,
+            eqHtml: texBlock('V_2 = \\sqrt{V_1^2 + 2000\\,c_p(T_1 - T_2)}'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Not:</strong> Sesaltı akışta lüle akış yönünde daralır, yayıcı genişler. Sesüstü akışta bunun tersi geçerlidir (Şekil 4-26).

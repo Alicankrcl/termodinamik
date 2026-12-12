@@ -22,6 +22,7 @@ export const pageHome = {
     const stats = getProgressStats();
 
     el.innerHTML = `
+      <div class="page-content-body">
       <header class="page-header">
         <span class="section-badge">Bölüm 4 · Çengel &amp; Boles</span>
         <h1>Termodinamiğin Birinci Yasası: Kontrol Hacimleri</h1>
@@ -74,6 +75,7 @@ export const pageHome = {
           }).join('')}
         </ul>
       </section>
+      </div>
     `;
   },
   dispose() {},

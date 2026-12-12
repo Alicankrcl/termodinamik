@@ -16,6 +16,49 @@ export const pageThrottling = {
       sectionNum: 'Bölüm 4.3.3',
       title: 'Kısılma Vanaları',
       lead: 'Akış kesitini daraltarak büyük basınç düşüşü sağlayan sabit entalpili (izentalpik) elemanlar.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.15, 0.28, 0.85],
+            [-0.75, 0.12, 0.65],
+            [0.25, -0.05, 0.55],
+            [2.65, 0.35, 1.1],
+            [0, 1.35, 5.4],
+          ],
+          lookPoints: [
+            [-1.2, -0.05, 0],
+            [0, 0.02, 0],
+            [0.5, 0, 0],
+            [0.2, 0.2, 0],
+            [0, 0.25, 0],
+          ],
+          heroPos: [0, 1.35, 5.4],
+          heroTarget: [0, 0.25, 0],
+        },
+        beats: [
+          {
+            short: 'Yüksek P Giriş',
+            kicker: '1 · Cıvatalı Giriş Flanşı',
+            title: 'Yüksek basınçlı sıvı veya gaz vana gövdesine girer',
+            bodyHtml: `Küresel vana gövdesine giren akışkan küçük bir kontrol hacmine girdiği için ısı transferi (${tex('q \\cong 0')}) ve iş (${tex('w = 0')}) ihmal edilir.`,
+            eqHtml: texBlock('h_1 = u_1 + P_1 v_1'),
+          },
+          {
+            short: 'Dar Boğaz',
+            kicker: '2 · Konik İğne ve Oturma Halkası',
+            title: 'Basınç düşer, özgül hacim ve akış işi büyür',
+            bodyHtml: `Akışkan bronz oturma halkasındaki dar açıklıktan (veya gözenekli seramik tapadan) sürtünerek geçerken basınç sert biçimde düşer; iş ve ısı yoksa entalpi sabit kalır:`,
+            eqHtml: texBlock('u_1 + P_1 v_1 = u_2 + P_2 v_2 \\implies h_2 = h_1'),
+          },
+          {
+            short: 'İzentalpik Çıkış',
+            kicker: '3 · Genişlemiş Çıkış Akışı',
+            title: 'İdeal gazda sıcaklık sabit, soğutucuda soğur',
+            bodyHtml: `İdeal gazda ${tex('h = h(T)')} olduğundan ${tex('T_2 = T_1')} kalır; soğutucu akışkanlarda ise ${tex('P_2 v_2 > P_1 v_1')} artışını dengelemek için iç enerji (${tex('u_2')}) düşer ve akışkan soğur.`,
+            eqHtml: texBlock('T_2 = T_1 \\;(\\text{ideal gaz}), \\qquad \\Delta T < 0 \\;(\\text{SA-12})'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Örnekler:</strong> Ayarlanabilir vana ve musluklar, gözenekli tapalar ve buzdolaplarındaki kılcal (kapiler) borular (Şekil 4-32).

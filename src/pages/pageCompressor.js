@@ -16,6 +16,49 @@ export const pageCompressor = {
       sectionNum: 'Bölüm 4.3.2b',
       title: 'Kompresörler, Fanlar ve Pompalar',
       lead: 'Akışkanın basıncını yükseltmek için dışarıdan mil işi verilen makineler.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.2, 0.58, 0.95],
+            [-0.95, 0.54, 0.36],
+            [0.45, 0.34, 0.28],
+            [2.65, 0.42, 0.95],
+            [0.2, 1.4, 5.4],
+          ],
+          lookPoints: [
+            [-1.3, 0.1, 0],
+            [0.0, 0.1, 0],
+            [1.1, 0.05, 0],
+            [0.2, 0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0.2, 1.4, 5.4],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Geniş Emiş',
+            kicker: '1 · Düşük Basınçlı Emiş Ağzı',
+            title: 'Büyük özgül hacimli hava içeri çekilir',
+            bodyHtml: `Kompresör girişinde gazın yoğunluğu düşüktür; bu yüzden giriş kademesinin kesit alanı ve kanat boyları geniştir.`,
+            eqHtml: texBlock('\\dot{V}_1 = \\dot{m}\\,v_1'),
+          },
+          {
+            short: 'Sıkıştırma',
+            kicker: '2 · Daralan Kademeler',
+            title: 'Dışarıdan mil işi verilir (W < 0)',
+            bodyHtml: `Dönen rotor kademeleri gazı daralan gövdeye iter; sıkışan gazın hem basıncı hem de sıcaklığı (${tex('h_2 > h_1')}) yükselir.`,
+            eqHtml: texBlock('\\dot{Q} - \\dot{W} = \\dot{m}(h_2 - h_1), \\qquad \\dot{W} < 0'),
+          },
+          {
+            short: 'Yüksek P Çıkış',
+            kicker: '3 · Basınçlı Çıkış ve Sıvı Pompası',
+            title: 'Gaz sıkıştırma vs sıvı pompalama',
+            bodyHtml: `Sıvılarda özgül hacim (${tex('v = 0.001\\text{ m}^3/\\text{kg}')}) çok küçük olduğundan aynı basınç artışında pompa gücü gaz kompresöründen yüzlerce kat azdır:`,
+            eqHtml: texBlock('\\dot{W}_{\\text{giren, gaz}} = \\dot{m}\\,c_p(T_2 - T_1), \\qquad \\dot{W}_{\\text{giren, pompa}} = \\dot{m}\\,v(P_2 - P_1)'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Ayırım:</strong> Fanlar düşük basınç artışıyla gaz hareketi sağlar, kompresörler gazı yüksek basınca sıkıştırır, pompalar ise sıvıları basar.

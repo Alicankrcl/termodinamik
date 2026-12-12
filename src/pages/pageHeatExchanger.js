@@ -16,6 +16,49 @@ export const pageHeatExchanger = {
       sectionNum: 'Bölüm 4.3.4b',
       title: 'Isı Değiştiricileri',
       lead: 'İki akışkanın birbirine karışmadan bir boru cidarı üzerinden ısı alışverişi yaptığı düzenekler.',
+      journey: {
+        cameraPath: {
+          posPoints: [
+            [-3.5, 0.45, 1.3],
+            [-1.15, 0.38, 1.12],
+            [0.65, 0.22, 1.12],
+            [2.85, 0.55, 1.55],
+            [0, 1.35, 6.0],
+          ],
+          lookPoints: [
+            [-1.7, 0.1, 0],
+            [-0.2, 0.0, 0],
+            [0.9, 0.0, 0],
+            [0.0, 0.0, 0],
+            [0, 0, 0],
+          ],
+          heroPos: [0, 1.35, 6.0],
+          heroTarget: [0, 0, 0],
+        },
+        beats: [
+          {
+            short: 'Ön Başlık',
+            kicker: '1 · Boru Tarafı ve Gövde Tarafı',
+            title: 'Karışmayan iki ayrı kütle debisi',
+            bodyHtml: `Sıcak akışkan ön kapaktan bakır U-boru demetine, soğuk akışkan alttan dış gövdeye girer. İki akışkan temas etmediği için her birinin debisi ayrı ayrı korunur:`,
+            eqHtml: texBlock('\\dot{m}_{h,1} = \\dot{m}_{h,2}, \\qquad \\dot{m}_{c,1} = \\dot{m}_{c,2}'),
+          },
+          {
+            short: 'Boru Demeti',
+            kicker: '2 · Şaşırtmalı Perdeler ve Isı Geçişi',
+            title: 'Tüm cihaz seçilirse Q̇_KH = 0 olur',
+            bodyHtml: `Kontrol hacmi yalıtımlı dış gövdeye oturduğunda ısı transferi içeride iki akışkan arasında kalır; bu yüzden dış sınırdan ısı geçmez:`,
+            eqHtml: texBlock('\\dot{m}_h(h_{h,g} - h_{h,ç}) = \\dot{m}_c(h_{c,ç} - h_{c,g})'),
+          },
+          {
+            short: 'Tek Akışkan KH',
+            kicker: '3 · Isı Miktarını Bulmak İçin',
+            title: 'Sınırı tek akışkanın etrafından geçir',
+            bodyHtml: `Aktarılan ${tex('\\dot{Q}')} ısıl gücünü bulmak istediğimizde kontrol hacmini yalnızca soğuk (veya sıcak) akışkanın etrafından seçeriz:`,
+            eqHtml: texBlock('\\dot{Q} = \\dot{m}_c(h_{c,ç} - h_{c,g})'),
+          },
+        ],
+      },
       summaryHtml: `
         <aside class="margin-note">
           <strong>Kritik ayrım (Şekil 4-39):</strong> Kontrol hacmi tüm cihazı kapsarsa sınırlarından dışarı ısı geçmez (${tex('\\dot{Q}_{KH} = 0')}). Kontrol hacmi tek akışkan seçilirse akışkanlar arasındaki ısı geçişi sınırından geçer (${tex('\\dot{Q}_{KH} \\neq 0')}).

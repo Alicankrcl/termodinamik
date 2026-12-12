@@ -139,12 +139,17 @@
 .main-area {
   flex: 1;
   min-width: 0;
-  padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+  padding: 0;
 }
 
 .page-frame {
+  width: 100%;
+}
+
+.page-content-body {
   max-width: 980px;
   margin: 0 auto;
+  padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
 }
 
 /* Editorial dar okuma sütunu + geniş ekranda yan not alanı */
@@ -266,6 +271,10 @@
   }
 
   .main-area {
+    padding: 0;
+  }
+
+  .page-content-body {
     padding: 1.5rem 1rem 3rem;
   }
 }
